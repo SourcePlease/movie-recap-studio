@@ -3,15 +3,11 @@
 ## 1. Communication & Language
 - **Roman Urdu / English Only:** Reply strictly in Roman Urdu (Latin script) when the user speaks Urdu/Hindi, or English when the user speaks English. Never use Arabic/Urdu or Devanagari script.
 
-## 2. Architecture & Cost Constraints
-- **Zero Backend / Zero Server Cost:** Everything on `website/` must remain 100% static and client-side (browser-based processing via JS, WebCodecs, HLS.js, HTTP Range requests).
-- **BYOK (Bring Your Own Key):** Never hardcode API keys. All AI keys and Custom Base URLs live in the user's `localStorage`.
-- **No TTS in Main Editor Flow:** Keep the main editor focused on SRT ➔ AI Script ➔ User Voice Upload & Duration Match ➔ Timestamp-Only Movie Fetch ➔ Preview & Render.
+## 2. Architecture & Product Scope
+- **Native Desktop & Mobile Only (`SceneCutter`):** Do NOT build browser-based Web Studio editors. All video processing, SRT analysis, AI scripting, and voice synchronization happen inside the native Tauri Desktop & Mobile app (`E:\Projects\Automation & Tools\SceneCutter`).
+- **Platform-Specific FFmpeg:** On first launch, the app checks/installs the platform-specific FFmpeg binary (Windows/PC vs Android/Mobile).
+- **One-Time AI API Key Setup:** On first launch (after FFmpeg check), show a one-time API key modal (OpenRouter / Gemini / OpenAI / Custom URL) so the user never needs external skills or cloud portals.
+- **All-In-One In-App Pipeline:** User uploads `.SRT` ➔ AI generates script ➔ User uploads voiceover ➔ App syncs scene durations ➔ Cuts & exports final video locally with FFmpeg.
 
-## 3. UI & Design Standards
-- **Navbar:** Clean, subtle frosted glass (`backdrop-blur-md`), Brand Logo/Name on left, Nav links center, Light/Dark theme toggle + CTA on right, and a **3-line hamburger menu** on mobile screens.
-- **Dual Theme Sync:** Both `index.html` and `studio.html` share `localStorage.getItem('theme')` (`dark` / `light`).
-
-## 4. Deployment Workflow
-- Always commit changes to `main` on GitHub (`trykamran/movie-recap-studio`) and deploy to Vercel project `movie-recap-studio` (`movieexplain.vercel.app`).
-- Update `MEMORY.md` whenever new pages, features, or commits are shipped.
+## 3. Website (`website/index.html`)
+- Keep `website/index.html` purely as the clean showcase and download portal for `.exe`, `.apk`, and `.zip` builds.
